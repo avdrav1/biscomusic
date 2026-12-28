@@ -1,0 +1,195 @@
+/* Skins: the header's switch (static/skin.js), and the "retro" skin, on top of app.css and shows.css.
+   Retro is a 90s desktop media player: a gunmetal window with beveled buttons, a green dot-matrix display
+   for what's playing, and playlists as docked panes. Everything is under html[data-skin="retro"], so the
+   laser skin is untouched; rules repeat app.css's selectors and win by that prefix.
+   Font: VT323 (the display), self-hosted, SIL OFL (see fonts/). The chrome uses the system's Tahoma/Verdana. */
+
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format('woff2')}
+
+/* The switch, in either skin: a small pill with a lamp that lights when retro is on */
+.hside .skin{height:32px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.skin::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+.skin[aria-checked="true"]{color:var(--accent);border-color:var(--accent)}
+.skin[aria-checked="true"]::before{opacity:1}
+
+html[data-skin="retro"]{
+  --chrome:#2c3038; --face:#3b404a; --hi:#7b8292; --lo:#121317; --lcd:#060a06; --lcd-dim:#49c964; --amber:#ffb22e;
+  --stripes:repeating-linear-gradient(0deg,#343944 0 2px,#262930 2px 4px);
+  --raised:inset 1px 1px 0 var(--hi),inset -1px -1px 0 var(--lo);
+  --sunken:inset 1px 1px 0 var(--lo),inset -1px -1px 0 #5b6170;
+  --bg:#14302e; --card:var(--chrome); --card-solid:var(--chrome); --line:#565c69; --text:#e6e8ec; --dim:#a9afbb;
+  --accent:#4dff6a; --accent-deep:#1c8a34; --accent2:var(--amber); --violet:#c98a1b; --ice:#8fd0ff; --live:#ff6a5e;
+  --font:Tahoma,Verdana,'DejaVu Sans',Geneva,sans-serif;
+  --logo:'VT323','Courier New',monospace;
+  background:var(--bg);color-scheme:dark;scrollbar-color:#5b6170 #1b1d22;
+
+  /* No glass, no glow: square corners and hard edges everywhere */
+  *,*::before,*::after{border-radius:0!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .i{filter:none!important}
+  .lasers,.oil-canvas,.wrap::before,.now::before,.moment::before{display:none}
+  body{font:13px/1.45 var(--font);background:repeating-conic-gradient(#173634 0 25%,#122b29 0 50%) 0 0/4px 4px}
+  &.embed,&.embed body{background:none}
+
+  /* The window */
+  .wrap{max-width:720px;margin:24px auto 48px;padding:3px 3px 12px;background:var(--chrome);border:1px solid #000;
+    box-shadow:var(--raised),6px 6px 0 rgba(0,0,0,.45)}
+  .wrap>:not(header,dialog){margin-left:9px;margin-right:9px}
+  @media(max-width:760px){.wrap{margin:0 auto;box-shadow:var(--raised)}}
+
+  /* Title bar: the name, the station, and the window's buttons */
+  header{align-items:center;margin:0 0 10px;padding:7px 8px;background:var(--stripes);border:1px solid #000;box-shadow:var(--raised)}
+  .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+  h1{font:400 34px/1 var(--logo);letter-spacing:.04em}
+  h1,h1 a,h1.oil,h1.oil a{color:var(--text)}
+  h1 span,h1.oil span{color:var(--accent)}
+  .dial{margin:0;font:400 22px/1 var(--logo);letter-spacing:.06em;color:var(--amber)}
+  .tagline{flex-basis:100%;margin:2px 0 0;font-size:11px;letter-spacing:.04em}
+  .live{padding:6px 9px;font-size:10px;background:var(--lcd);border:1px solid #000;box-shadow:none}
+  .live.on{border-color:#000;box-shadow:none}
+  .live.on i{box-shadow:none}
+  /* Phones: the buttons get a row of their own under the name */
+  @media(max-width:480px){header{flex-wrap:wrap}.hside{flex-direction:row;margin-left:auto}}
+
+  /* Buttons: raised keys that sink when pressed or switched on */
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)),a.nom,.fp a.bipl{font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text);background:linear-gradient(#474d59,#30343d);border:1px solid #000;box-shadow:var(--raised);padding:8px 14px}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):hover,a.nom:hover,.fp a.bipl:hover{background:linear-gradient(#525967,#363b45);border-color:#000;box-shadow:var(--raised)}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):active,
+  button:where([aria-checked="true"],[aria-pressed="true"]):where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,#motion)),
+  .chipbtn[aria-checked="true"],.noms .up[aria-pressed="true"],button.fire.lit{
+    color:var(--accent);background:#1f2228;border-color:#000;box-shadow:var(--sunken)}
+  .chipbtn[aria-checked="true"] .i,.fp .chipbtn[aria-checked="true"] .n{color:var(--accent);opacity:1}
+  .fp .chipbtn[aria-checked="true"] .sw{box-shadow:0 0 0 1px #000}
+  button.fire.lit{color:var(--amber)}
+  button.stop{color:var(--dim)}
+  #tune,button[type=submit],[data-install]{color:var(--accent);font-size:12px;padding:10px 18px}
+  .iconbtn,.hside .motion{padding:0}
+  .hside .motion,.hside .skin{height:32px}
+  .skin::before{opacity:1;background:#5b6170;box-shadow:0 0 0 1px #000}
+  .skin[aria-checked="true"]{border-color:#000}
+  .skin[aria-checked="true"]::before{background:var(--accent)}
+  .chipbtn,.tags .chipbtn{min-height:36px;padding:6px 12px;font-weight:400;letter-spacing:.02em;text-transform:none}
+  .sheet .chipbtn,.panel .chipbtn{min-height:44px}
+  .tags .chipbtn:hover{border-color:#000}
+  .vbtn{color:var(--text)}
+  li.mine .vbtn{border-color:#000;color:var(--accent)}
+  .linkbtn,.tcard .more{color:var(--accent)}
+  input[type=range],.kctl input[type=range]{accent-color:var(--amber)}
+
+  /* Now playing: the player. Its top lines, timeline and clock sit together as one dot-matrix display;
+     the controls under them are on the chrome. */
+  section.now,.station,.moment,.cform{background:var(--chrome);border:1px solid #000;box-shadow:var(--raised)}
+  section.now{padding:8px}
+  section.now>:is(.label,.song,.song+div,.show,.showbar,.timeline,.times){margin:0;padding:0 12px;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px) var(--lcd);
+    border:solid #000;border-width:0 1px;border-right-color:#5b6170}
+  section.now>.label{padding-top:12px;border-top-width:1px;color:var(--lcd-dim)}
+  section.now>.times{padding-top:4px;padding-bottom:8px;border-bottom:1px solid #5b6170;font:400 20px/1 var(--logo);color:var(--accent)}
+  section.now>.song{padding-top:8px;font:400 44px/.95 var(--logo);letter-spacing:.02em;text-transform:uppercase;color:var(--accent)}
+  section.now>.song+div{padding-top:2px}
+  section.now>.show{padding-top:2px;padding-bottom:4px;color:var(--lcd-dim)}
+  section.now>.show a:hover{color:var(--accent)}
+  section.now>.timeline{padding:16px 0 6px}   /* the waveform runs edge to edge, so its markers stay lined up */
+  section.now>.showbar{padding-top:14px;padding-bottom:8px}
+  .jam{font:400 24px/1 var(--logo);letter-spacing:.04em;text-transform:uppercase;color:var(--amber)}
+  li .jam{font:inherit;letter-spacing:0;text-transform:none;color:var(--dim)}
+  .count{color:var(--accent)}
+  .count::before{color:var(--lcd-dim)}
+  .controls{margin-top:10px;gap:8px}
+  .eq b{width:5px;box-shadow:none;animation-timing-function:steps(4)}
+  .showbar i{background:#123d1c;box-shadow:inset 0 -3px 0 rgba(255,178,46,var(--h,0))}
+  .showbar i.past{background:var(--accent-deep)}
+  .showbar i.cur{background:linear-gradient(90deg,var(--accent) calc(var(--p,0) * 100%),#123d1c 0)}
+  .about{border-top-color:#000;box-shadow:inset 0 1px 0 #4a4f5c;font-size:12px}
+  .about a,.foot a,.snom a,h2.split a{text-decoration:underline}
+  .status{color:var(--live)}
+  @media(max-width:480px){section.now>.song{font-size:34px}}
+
+  /* Pop-ups and notes on the chrome */
+  .pop,.best .quote{background:var(--lcd);border:1px solid #000;font-size:13px}
+  .nudge{background:var(--face);border:1px solid #000;box-shadow:var(--raised)}
+  .kclip{background:#1f2228;border:1px solid #000;box-shadow:var(--sunken)}
+  .kclip .fhead .label{color:var(--amber)}
+  .ksong{font:400 28px/1 var(--logo);text-transform:uppercase}
+  .moment{padding:10px 12px;margin-bottom:10px}
+  .msong{font:400 30px/1 var(--logo);text-transform:uppercase;color:var(--accent)}
+  .offline{background:#3a1f1d;border:1px solid #000}
+  .chip{background:none;border-color:currentColor}
+  .chip.hot{background:none;border-color:currentColor}
+  .face{box-shadow:0 0 0 1px #000}
+  .av b{box-shadow:none}
+  /* Tooltips, as the desktop drew them: black on pale yellow */
+  .toast,.tcard{background:#ffffd8;color:#000;border:1px solid #000;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+  .toast .i,.mwhen .i{color:#1c6b2c}
+  .trow b{color:#7a3d00}
+  .trow small{color:#444}
+  .tcard .more{color:#00419e}
+
+  /* The comment form and other fields: sunken, like the display */
+  .cform{margin-top:10px;padding:10px}
+  .cform input,.cform textarea,.search,.fp select{background:var(--lcd);border:1px solid #000;border-right-color:#5b6170;border-bottom-color:#5b6170}
+  .cform input:focus,.cform textarea:focus,.search:focus-within,.fp select:focus{border-color:var(--accent);box-shadow:none}
+  .search input{background:none;border:0}
+
+  /* Sections are docked panes: a small title bar, then a playlist */
+  h2{margin:14px 0 0;padding:5px 8px;font:700 10px var(--font);letter-spacing:.14em;color:var(--text);
+    background:var(--stripes);border:1px solid #000;border-bottom:0;box-shadow:inset 1px 1px 0 var(--hi)}
+  .upnext h2{margin-top:14px}
+  h2.split a,.vclose{font-weight:400;font-size:11px;letter-spacing:.02em}
+  ol,.ubox{background:var(--lcd);border:1px solid #000}
+  .ubox ol,.steps,.fp .tops{border:0}
+  .steps,.fp .tops{background:none}
+  li{padding:7px 10px;border-top:1px dotted #1f5a2c}
+  .ubox ol+.usub{border-top:1px dotted #1f5a2c}
+  li .t,li .d,.best .rank,.best .when,.lately .when,.mwhen{font-family:var(--logo);font-size:17px;line-height:1.1;color:var(--lcd-dim)}
+  .best .rank{font-size:26px}
+  .best li:nth-child(-n+3) .rank,.cl li.past .t{color:var(--accent)}
+  li .s small,.usub,#next li.grp,.cl .empty,.best .stats,.noms .meta,.bdg{color:#9fb5a4}
+  .usub,#next li.grp{background:#0d160e}
+  .tracks li.cur{background:#0f4d1d;box-shadow:none}
+  .tracks li.cur .s{color:#fff}
+  .tracks li.past .s{color:#9fb5a4}
+  .vlist li.mine,.noms li.mine{background:#0d2a14}
+  .vlist li.top{background:#2a2008}
+  .lrow:hover{background:#0d2a14}
+  /* Vote meters: LED segments */
+  .vlist .meter i,.vlist li.lead .meter i{height:8px;box-shadow:none;background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px)}
+  .vlist li.lead .meter i{background:repeating-linear-gradient(90deg,var(--amber) 0 4px,transparent 4px 6px)}
+  .steps li{background:var(--face);border:1px solid #000;box-shadow:var(--raised)}
+  .setlist{margin:0;padding:8px 10px;background:#1f2228;border:1px solid #000;border-bottom:0;font-size:12px}
+  .note{margin-top:10px}
+
+  /* Dialogs: windows over a dithered desktop */
+  dialog.sheet,.pcard{background:var(--chrome);border:1px solid #000;box-shadow:var(--raised),8px 8px 0 rgba(0,0,0,.5)}
+  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:repeating-conic-gradient(rgba(0,0,0,.88) 0 25%,rgba(0,0,0,.6) 0 50%) 0 0/4px 4px}
+  &.embed dialog.panel::backdrop{background:none}
+  dialog.sheet::before{display:none}
+  .sheet-head{margin:3px 3px 8px;padding:4px 4px 4px 10px;background:var(--stripes);border:1px solid #000;box-shadow:var(--raised)}
+  .sheet-head h2,.pcard .sheet-head h2{margin:0;padding:0;font-size:11px;background:none;border:0;box-shadow:none}
+  .sheet-head .iconbtn{width:36px;height:36px}
+  .sheet.fp h2.song{padding:0;background:none;border:0;box-shadow:none;font:400 36px/1 var(--logo);text-transform:uppercase;color:var(--accent)}
+  .sheet.fp h3{color:var(--dim)}
+  .fp .yr h3{font:400 30px/1 var(--logo)}
+  .fp button.tile{background:var(--lcd);border-color:#000}
+  .fp button.tile:hover{background:#0d2a14;border-color:#000}
+  .fp button.tile.playing{border-color:var(--accent)}
+  .fp .rec{background:#1f2228;border-color:#000}
+  .fp .rec.on,.fp .tops .rec.on{border-color:var(--accent)}
+  .fp .rec .hear.alt{background:linear-gradient(#474d59,#30343d);box-shadow:var(--raised);color:var(--text)}
+  .fp .night button{background:linear-gradient(#474d59,#30343d);border-color:#000;box-shadow:var(--raised)}
+  .fp .band span{border-left-color:var(--line)}
+  @media(max-width:480px){dialog.sheet,.pcard,.panel.wide .pcard{box-shadow:var(--raised)}}
+
+  /* Status bar: the station's links */
+  .foot{justify-content:flex-start;gap:4px 18px;margin-top:14px;padding:6px 10px;font-size:12px;background:#1f2228;border:1px solid #000;box-shadow:var(--sunken)}
+  .foot+.foot{margin-top:4px}
+  .foot a{display:inline-flex;align-items:center}
+  .fine{margin-top:10px;font-size:11px}
+
+  /* The station picker (home.html): each station a small player of its own */
+  .stations{gap:10px}
+  a.station{padding:12px}
+  a.station:hover{border-color:#000;background:var(--face)}
+  .station .name{margin:6px 0;font:400 44px/1 var(--logo)}
+  .station .go{margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+}

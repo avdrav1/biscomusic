@@ -202,7 +202,7 @@ function oilText(el) {
 
   // Animate only while the text is on screen and animations aren't paused (static/a11y.js); a pause
   // freezes the frame where it is. requestAnimationFrame already stops in hidden tabs.
-  const still = () => document.documentElement.classList.contains('still');
+  const still = () => document.documentElement.classList.contains('still') || document.documentElement.dataset.skin === 'retro';   // the retro skin hides the oil
   let onScreen = true, frame = 0;
   const loop = now => {
     time += Math.min(0.1, (now - last) / 1000);
@@ -218,6 +218,7 @@ function oilText(el) {
   };
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(canvas);
   document.addEventListener('motionchange', run);
+  document.addEventListener('skinchange', run);
 
   let pending = 0;
   const relayout = () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(layout); };
