@@ -216,9 +216,11 @@ def bip_catalog():
 
 MIX_SHOW = ('date', 'venue', 'city', 'show', 'song', 'slug')   # what link_shows sets on a mix's track
 
-def link_shows(tracks):
+def link_shows(tracks, catalog=()):
     """Give each track its show's BIP slug ("show"), which the player links to.
     A show's jam: the show on its date (on a night with two, the one at its venue, else the one playing its song).
+    A date BIP's show lists don't have (a show newer than a list the build couldn't refresh) takes the show the
+    song catalog names on it, as some song's debut or last play, when it names just one.
     A mix's track whose title gives its date ("Caterpillar-Voices (2023-07-08)") gets that show from BIP:
     its date, venue, city and show (BIP's slug), and its first song's slug. When the title's every word named
     one of that night's songs, it reads as the setlist does ("Caterpillar > Voices Insane"); otherwise it keeps
@@ -227,6 +229,11 @@ def link_shows(tracks):
     jams = [t for t in tracks if not t.get('mix')]
     years = {int(m[1][:4]) for t in mix if (m := mixes.DATE_RE.search(t['song']))} | {int(t['date'][:4]) for t in jams}
     by_date = mixes.shows_by_date(years)
+    named = {}   # date -> the shows the song catalog names on it
+    for s in catalog:
+        for show in (s.get('firstPlayedShow'), s.get('lastPlayedShow')):
+            if show and show.get('date') and show.get('slug'):
+                named.setdefault(show['date'][:10], set()).add(show['slug'])
     for t in jams:
         night = by_date.get(t['date'], [])
         if len(night) > 1:
@@ -234,6 +241,8 @@ def link_shows(tracks):
             night = here or [s for s in night if song_key(t['song']) in {song_key(x['title']) for x in mixes.setlist_of(s)}] or night
         if night:
             t['show'] = night[0]['show']['slug']
+        elif len(named.get(t['date'], ())) == 1:
+            t['show'] = min(named[t['date']])
     print(f'  shows: {sum(1 for t in jams if t.get("show"))} of {len(jams)} show jams linked to their show on BIP')
     linked = 0
     for t in mix:
@@ -370,7 +379,7 @@ def main():
 
     try:
         catalog = bip_catalog()
-        link_shows(tracks)
+        link_shows(tracks, catalog)
         link_songs(tracks, catalog)
     except OSError as e:   # BIP down: the radio still deploys, with the song and show links of the last build
         catalog = None

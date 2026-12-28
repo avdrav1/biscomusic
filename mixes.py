@@ -27,7 +27,13 @@ def year_setlists(year):
     fresh = 86400 if year >= time.gmtime().tm_year else float('inf')
     if path.exists() and time.time() - path.stat().st_mtime < fresh:
         return json.loads(path.read_text())
-    shows = bip.year_setlists(year)
+    try:
+        shows = bip.year_setlists(year)
+    except OSError as e:   # BIP's pages refuse the build (a bot challenge): an old list beats none
+        if not path.exists():
+            raise
+        print(f'  BIP: no show list for {year} ({e}): using the one from {time.strftime("%b %-d, %Y", time.localtime(path.stat().st_mtime))}')
+        return json.loads(path.read_text())
     if shows:
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(shows))
