@@ -1,16 +1,24 @@
-/* Skins: the header's switch (static/skin.js), and the "retro" skin, on top of app.css and shows.css.
-   Retro is a 90s desktop media player: a gunmetal window with beveled buttons, a green dot-matrix display
-   for what's playing, and playlists as docked panes. Everything is under html[data-skin="retro"], so the
-   laser skin is untouched; rules repeat app.css's selectors and win by that prefix.
-   Font: VT323 (the display), self-hosted, SIL OFL (see fonts/). The chrome uses the system's Tahoma/Verdana. */
+/* Skins: the header's switch (static/skin.js) and the skins it steps through, on top of app.css and shows.css.
+   Each is under html[data-skin="<name>"], so the laser skin (no data-skin) is untouched; rules repeat
+   app.css's selectors and win by that prefix.
+   "retro" is a 90s desktop media player: a gunmetal window with beveled buttons, a green dot-matrix display
+   for what's playing, and playlists as docked panes.
+   "fansite" is a 90s fan page: a starfield tile behind a bordered page, monospace type, blue links, grey form
+   buttons and lists as tables.
+   Font: VT323 (retro's display, fansite's counter), self-hosted, SIL OFL (see fonts/). The rest is system fonts. */
 
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format('woff2')}
 
-/* The switch, in either skin: a small pill with a lamp that lights when retro is on */
+/* The switch, in every skin: a small button naming the skin that's on */
 .hside .skin{height:32px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .skin::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
-.skin[aria-checked="true"]{color:var(--accent);border-color:var(--accent)}
-.skin[aria-checked="true"]::before{opacity:1}
+
+/* Every skin but laser: no glass, no glow, square corners and hard edges; the lasers and the oil are off */
+html[data-skin]{
+  *,*::before,*::after{border-radius:0!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .i{filter:none!important}
+  .lasers,.oil-canvas,.wrap::before,.now::before,.moment::before{display:none}
+}
 
 html[data-skin="retro"]{
   --chrome:#2c3038; --face:#3b404a; --hi:#7b8292; --lo:#121317; --lcd:#060a06; --lcd-dim:#49c964; --amber:#ffb22e;
@@ -23,10 +31,6 @@ html[data-skin="retro"]{
   --logo:'VT323','Courier New',monospace;
   background:var(--bg);color-scheme:dark;scrollbar-color:#5b6170 #1b1d22;
 
-  /* No glass, no glow: square corners and hard edges everywhere */
-  *,*::before,*::after{border-radius:0!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-  .i{filter:none!important}
-  .lasers,.oil-canvas,.wrap::before,.now::before,.moment::before{display:none}
   body{font:13px/1.45 var(--font);background:repeating-conic-gradient(#173634 0 25%,#122b29 0 50%) 0 0/4px 4px}
   &.embed,&.embed body{background:none}
 
@@ -65,9 +69,7 @@ html[data-skin="retro"]{
   #tune,button[type=submit],[data-install]{color:var(--accent);font-size:12px;padding:10px 18px}
   .iconbtn,.hside .motion{padding:0}
   .hside .motion,.hside .skin{height:32px}
-  .skin::before{opacity:1;background:#5b6170;box-shadow:0 0 0 1px #000}
-  .skin[aria-checked="true"]{border-color:#000}
-  .skin[aria-checked="true"]::before{background:var(--accent)}
+  .skin::before{opacity:1;background:var(--accent);box-shadow:0 0 0 1px #000}
   .chipbtn,.tags .chipbtn{min-height:36px;padding:6px 12px;font-weight:400;letter-spacing:.02em;text-transform:none}
   .sheet .chipbtn,.panel .chipbtn{min-height:44px}
   .tags .chipbtn:hover{border-color:#000}
@@ -161,7 +163,7 @@ html[data-skin="retro"]{
 
   /* Dialogs: windows over a dithered desktop */
   dialog.sheet,.pcard{background:var(--chrome);border:1px solid #000;box-shadow:var(--raised),8px 8px 0 rgba(0,0,0,.5)}
-  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:repeating-conic-gradient(rgba(0,0,0,.88) 0 25%,rgba(0,0,0,.6) 0 50%) 0 0/4px 4px}
+  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:repeating-conic-gradient(rgba(0,0,0,.88) 0 25%,rgba(0,0,0,.6) 0 50%) 0 0/4px 4px;backdrop-filter:none;-webkit-backdrop-filter:none}
   &.embed dialog.panel::backdrop{background:none}
   dialog.sheet::before{display:none}
   .sheet-head{margin:3px 3px 8px;padding:4px 4px 4px 10px;background:var(--stripes);border:1px solid #000;box-shadow:var(--raised)}
@@ -193,3 +195,185 @@ html[data-skin="retro"]{
   .station .name{margin:6px 0;font:400 44px/1 var(--logo)}
   .station .go{margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 }
+
+/* ---- Fan site ---- */
+html[data-skin="fansite"]{
+  --grey:#c0c0c0; --navy:#000080; --maroon:#800000; --note:#ffffcc;
+  --bg:#000022; --card:#fff; --card-solid:#fff; --line:#808080; --text:#000; --dim:#444;
+  --accent:#0000cc; --accent-deep:#000080; --accent2:#cc0066; --violet:#551a8b; --ice:#006699; --live:#cc0000;
+  --playhead:#cc0000;
+  --font:'Courier New',Courier,'Liberation Mono','DejaVu Sans Mono',monospace;
+  --logo:var(--font);
+  background:var(--bg);color-scheme:light;
+
+  /* A starfield, tiled */
+  body{font:15px/1.5 var(--font);background:
+    radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 110px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 150px 60px,#ffc,transparent),radial-gradient(1px 1px at 60px 170px,#9cf,transparent),
+    radial-gradient(1.5px 1.5px at 180px 190px,#fff,transparent),radial-gradient(1px 1px at 120px 20px,#fcf,transparent) var(--bg);
+    background-size:200px 200px}
+  &.embed,&.embed body{background:none}
+
+  /* The page: one bordered table in the middle of the screen */
+  .wrap{max-width:740px;margin:16px auto 40px;padding:14px 18px 24px;background:#fff;border:4px ridge var(--grey)}
+  @media(max-width:760px){.wrap{margin:0 auto;padding:12px 10px 24px;border-width:0 0 4px}}
+  a{color:#0000ee}
+  a:visited{color:#551a8b}
+
+  /* The masthead: the name centred, a rule under it, the tagline scrolling by */
+  header{flex-direction:column;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:3px double var(--line);text-align:center;overflow:hidden}
+  .brand{flex:none;width:100%;overflow:hidden}
+  h1{font:700 44px/1.1 var(--font);letter-spacing:.02em}
+  h1,h1 a,h1.oil,h1.oil a{color:var(--navy)}
+  h1 span,h1.oil span{color:var(--live)}
+  .dial{margin:6px 0 0;font:700 18px/1.2 var(--font);letter-spacing:.3em;color:var(--maroon)}
+  .tagline{margin:6px 0 0;font-size:14px;font-weight:400;letter-spacing:0;color:var(--text)}
+  &.moving .tagline{display:inline-block;padding-left:100%;white-space:nowrap;animation:fan-marquee 18s linear -6s infinite}
+  .hside,.hside[class]{flex-direction:row;align-items:center}
+  .live,.live.on{padding:4px 8px;font-size:12px;border:2px inset var(--grey);background:#000;color:#9a9a9a;box-shadow:none}
+  .live.on{color:#ff3030}
+  .live.on i{box-shadow:none}
+  @media(max-width:480px){h1{font-size:34px}}
+
+  /* Form buttons */
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)),a.nom,.fp a.bipl{font:400 14px/1.2 var(--font);letter-spacing:0;text-transform:none;
+    color:#000;background:var(--grey);border:2px outset #e8e8e8;box-shadow:none;padding:6px 12px;text-decoration:none}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):hover,a.nom:hover,.fp a.bipl:hover{background:#d4d4d4;border-color:#e8e8e8;box-shadow:none}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):active,
+  button:where([aria-checked="true"],[aria-pressed="true"]):where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,#motion)),
+  .chipbtn[aria-checked="true"],.noms .up[aria-pressed="true"],button.fire.lit{
+    color:#000;background:#a9a9a9;border:2px inset #e8e8e8;box-shadow:none;font-weight:700}
+  .chipbtn[aria-checked="true"] .i,.fp .chipbtn[aria-checked="true"] .n,.chipbtn .i,button.ghost .i,a.nom .i,.fp a.bipl .i,.nudge #nbtn .i{color:#000;opacity:1}
+  .fp .chipbtn .n{color:var(--dim)}
+  .fp .chipbtn[aria-checked="true"] .sw{box-shadow:0 0 0 1px #000}
+  #tune,button[type=submit],[data-install]{font-weight:700;font-size:15px;padding:9px 18px}
+  .iconbtn,.hside .motion{padding:0}
+  .hside .motion,.hside .skin{height:32px;color:#000}
+  .hside .skin{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
+  .skin::before{display:none}
+  .chipbtn,.tags .chipbtn{min-height:36px;padding:5px 10px;font-size:13px;background:var(--grey);border-color:#e8e8e8}
+  .sheet .chipbtn,.panel .chipbtn{min-height:44px}
+  .tags .chipbtn:hover,.chipbtn:hover{border-color:#e8e8e8}
+  li.mine .vbtn{border-color:#e8e8e8;color:#000;font-weight:700}
+  .fp .rec .hear.alt,.fp .night button{background:var(--grey);color:#000;border:2px outset #e8e8e8;box-shadow:none}
+  button.fire .fcount{color:var(--maroon)}
+  .fmark b{color:#000;opacity:1}
+  .linkbtn,.tcard .more{color:#0000ee}
+
+  /* Now playing: the highlighted box at the top of the page */
+  section.now,.station,.moment,.cform,.kclip,.nudge{background:var(--note);border:3px ridge var(--grey);box-shadow:none}
+  section.now{padding:14px 16px}
+  .label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--maroon)}
+  /* The listeners, as a hit counter */
+  .label .count{margin-left:10px;padding:0 6px;font:400 18px/1 'VT323',var(--font);letter-spacing:.12em;vertical-align:-1px;color:#3f3;background:#000;border:2px inset var(--grey)}
+  .label .count::before{content:none}
+  .song{margin:8px 0 2px;font-size:30px;color:var(--navy)}
+  .jam{font-style:italic;color:var(--maroon)}
+  .show,.show a:hover{color:var(--dim)}
+  .show a{color:#0000ee;text-decoration-color:currentColor}
+  .wavebox,.timeline .heat{background:#fff;border:2px inset var(--grey)}
+  .times{font-size:13px;color:#000}
+  .vol{color:#000}
+  .eq b{box-shadow:none}
+  .showbar i{background:#d0d0d0;box-shadow:inset 0 -3px 0 rgba(204,0,102,var(--h,0))}
+  .showbar i.past{background:var(--navy)}
+  .showbar i.cur{background:linear-gradient(90deg,var(--accent) calc(var(--p,0) * 100%),#d0d0d0 0)}
+  .tracks .hot,button.fire .i,.fmark .i,.flame .i,.lrow .i.is-flame,.bdg>span:first-of-type .i,.trow .i.big{color:#d35400}
+  .about,.fp .facts{border-top:2px groove var(--grey)}
+  .about a,.snom a,h2.split a,.foot a,.fbip,.fp .status a,.fp .about a,.fp .facts a,.fp .rec a,.fp .by a,.noms .meta a,.r-install #i-frame a,.best .s a{color:#0000ee;text-decoration:underline}
+  .fbip:hover{color:#0000ee}
+
+  /* Notes, comments and pop-ups */
+  .pop,.best .quote{background:#fff;border:1px solid var(--line)}
+  .pop b,.cl b,.trow b,.best .quote b{color:var(--maroon)}
+  .moment{padding:12px 14px}
+  .msong,.ksong{color:var(--navy)}
+  .kclip{background:#eee}
+  .kclip .fhead .label{color:var(--maroon)}
+  .offline{color:#000;background:#ffe0e0;border:2px solid var(--live)}
+  .r-nominate .offline{color:#000}
+  .chip,.chip.hot{color:var(--maroon);background:none;border-color:currentColor}
+  .face{color:#000;box-shadow:0 0 0 1px #000}
+  .av b{color:#fff;background:var(--maroon);box-shadow:none}
+  .toast,.tcard{background:#ffffe1;color:#000;border:1px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+  .toast .i,.mwhen .i{color:#000}
+  .r-install .how h3 .you{color:#fff;background:var(--navy)}
+  .steps .i,.r-install .done{color:var(--navy)}
+
+  /* Fields */
+  .cform input,.cform textarea,.search,.fp select{background:#fff;color:#000;border:2px inset var(--grey)}
+  .cform input:focus,.cform textarea:focus,.search:focus-within,.fp select:focus{border-color:var(--grey);box-shadow:none;outline:2px solid var(--accent);outline-offset:1px}
+  .search input{background:none;border:0;color:#000}
+  .search .i,.search input::placeholder{color:#555}
+  .fp option{background:#fff;color:#000}
+
+  /* Headings with a rule under them, and lists as tables */
+  h2{margin:28px 0 8px;padding-bottom:4px;font:700 18px/1.2 var(--font);letter-spacing:0;text-transform:none;color:var(--maroon);border-bottom:2px groove var(--grey)}
+  h2.split a,.vclose{font-size:13px;font-weight:400;letter-spacing:0;color:#0000ee}
+  .upnext.closed .vclose{color:var(--maroon)}
+  ol,.ubox{background:#fff;border:2px outset var(--grey)}
+  .ubox ol,.steps,.fp .tops{border:0}
+  .steps,.fp .tops{background:none}
+  li{padding:6px 10px;border-top:1px solid var(--line)}
+  ol:not(.steps,.tops)>li:nth-child(even){background:#eee}
+  .ubox ol+.usub{border-top:1px solid var(--line)}
+  .usub,#next li.grp,ol>li.grp:nth-child(n){background:var(--grey);color:#000}
+  li .s{font-weight:700}
+  li .t{white-space:nowrap}
+  @media(max-width:480px){li .t{font-size:12px;letter-spacing:-.02em}}
+  .cl .s,.lrow .s{font-weight:400}
+  .best .rank,.best li:nth-child(-n+3) .rank{color:var(--navy)}
+  .best .when,.lately .when,.cl li.past .t,.mwhen{color:var(--navy)}
+  .tracks li.cur,ol>li.cur:nth-child(n){background:#ffff66;box-shadow:none}
+  .tracks li.cur .s{color:#000}
+  .tracks li.past .s{color:var(--dim);font-weight:400}
+  .tracks .segue,li .s small.hint,li .d .i,.lrow .i.is-comment,.noms .aired{color:var(--maroon)}
+  .vlist li.mine,.noms li.mine,ol>li.mine:nth-child(n){background:#d8ecff}
+  .vlist li.top{background:var(--note)}
+  .lrow:hover{background:var(--note)}
+  .vlist .meter i,.vlist li.lead .meter i{height:10px;box-shadow:none;background:var(--navy)}
+  .vlist li.lead .meter i{background:var(--live)}
+  .vlist .meter b{color:#000}
+  .steps li{background:#eee;border:1px solid var(--line)}
+  .setlist b{color:#000}
+
+  /* Dialogs: a bordered page with a title bar */
+  dialog.sheet,.pcard{background:#fff;color:#000;border:4px ridge var(--grey);box-shadow:none}
+  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:rgba(0,0,20,.75);backdrop-filter:none;-webkit-backdrop-filter:none}
+  &.embed dialog.panel::backdrop{background:none}
+  dialog.sheet::before{display:none}
+  .sheet-head{padding:6px 6px 6px 12px;margin-bottom:8px;background:var(--navy)}
+  .sheet-head h2,.pcard .sheet-head h2{margin:0;padding:0;border:0;font-size:15px;color:#fff}
+  .sheet-head .vclose,.sheet-head .label{color:#fff}
+  .sheet-head .iconbtn{width:36px;height:36px}
+  .sheet.fp h2.song{padding:0;border:0;color:var(--navy)}
+  .sheet.fp h3,#vcat h3{color:var(--maroon);letter-spacing:.08em}
+  .fp .yr h3 .y{color:var(--navy)}
+  .fp button.tile{color:#000;background:#fff;border:1px solid var(--line)}
+  .fp button.tile:hover{background:var(--note);border-color:var(--line)}
+  .fp button.tile.playing{border-color:var(--live);background:#ffff66}
+  .fp .tile .marks .i,.fp .legend .i,.fp .top .label{color:var(--navy)}
+  .fp .rec{background:#eee;border:1px solid var(--line)}
+  .fp .rec.on,.fp .tops .rec.on{border-color:var(--navy)}
+  .fp .yb.sel .yl{color:var(--live)}
+  .fp .band span{border-left-color:var(--line)}
+  .fp .rates{color:#000}
+
+  /* The links at the foot of the page */
+  .foot{gap:6px 0;margin-top:28px;padding-top:12px;border-top:3px double var(--line);font-size:14px}
+  .foot+.foot{margin-top:8px;padding-top:0;border-top:0}
+  .foot a{padding:0 12px}
+  .foot a+a{border-left:1px solid #000}
+  .foot a[aria-current]{color:#000;font-weight:700;text-decoration:none}
+  .fine{font-size:12px;font-style:italic}
+
+  /* The station picker (home.html) */
+  a.station{padding:16px}
+  a.station:hover{border-color:var(--grey);background:#ffff99}
+  .station .name{font:700 32px/1.1 var(--font);color:var(--navy)}
+  .station .name span{color:var(--live)}
+  .station p{color:#000}
+  .station .go{color:#0000ee;text-decoration:underline}
+}
+/* The tagline crosses the masthead and comes round again; it stops with the other animations */
+@keyframes fan-marquee{to{transform:translateX(-100%)}}

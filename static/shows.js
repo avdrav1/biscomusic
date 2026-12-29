@@ -639,7 +639,7 @@ function drawHeat(t, at) {
     }
   }
   g.globalAlpha = 1;
-  g.fillStyle = '#fff'; g.shadowColor = color('--accent'); g.shadowBlur = 10;
+  g.fillStyle = color('--playhead') || '#fff'; g.shadowColor = color('--accent'); g.shadowBlur = 10;
   g.fillRect(Math.max(0, px - 1), 0, 2, H);
   g.shadowBlur = 0;
 }
