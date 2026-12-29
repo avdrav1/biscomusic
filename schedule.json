@@ -247,7 +247,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 255.0,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/2026-06-13-02-jam1.mp3",
@@ -326,7 +327,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 322.5,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/mix-best-of-2023-jams-69.mp3",
@@ -449,7 +451,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 375.0,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/2026-12-19-02-jam1.mp3",
@@ -584,7 +587,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 315.0,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/2025-12-27-01-jam1.mp3",
@@ -1955,7 +1959,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 652.5,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/2025-11-14-02-jam1.mp3",
@@ -3072,7 +3077,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 637.5,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/mix-best-of-2019-winter-jams-2-long-parts-01.mp3",
@@ -4651,7 +4657,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 870.0,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/2026-09-26-04-jam1.mp3",
@@ -4906,7 +4913,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 240.0,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/2025-11-02-06-jam1.mp3",
@@ -6121,7 +6129,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 495.0,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/mix-jam-of-the-year-candidates-2024-07.mp3",
@@ -7528,7 +7537,8 @@
    "venue": "The Palladium",
    "city": "Worcester, MA",
    "duration": 510.0,
-   "show": "2026-10-31-the-palladium-worcester-ma"
+   "show": "2026-10-31-the-palladium-worcester-ma",
+   "slug": "improvised-score-to-beetlejuice"
   },
   {
    "file": "audio/2025-12-27-05-jam1.mp3",
@@ -7711,7 +7721,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 682.5,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/mix-best-jams-of-2022-70.mp3",
@@ -8739,7 +8750,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 705.0,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/2026-04-18-08-jam1.mp3",
@@ -11406,7 +11418,8 @@
    "venue": "Ardmore Music Hall",
    "city": "Ardmore, PA",
    "duration": 397.5,
-   "show": "2026-12-15-ardmore-music-hall-ardmore-pa"
+   "show": "2026-12-15-ardmore-music-hall-ardmore-pa",
+   "slug": "sixer-improv-jam"
   },
   {
    "file": "audio/mix-best-of-2023-jams-09.mp3",

@@ -207,7 +207,9 @@ def nominees(tracks):
 BIP_API = 'https://discobiscuits.net/api/songs'
 # Station titles (from the FLAC names) that BIP spells differently, as BIP song slugs.
 BIP_ALIASES = {'More U Know': 'more-you-know', 'The Safety Dance': 'safety-dance',
-               'Mishawaka Jam': 'mishawaka-improv-jam'}
+               'Mishawaka Jam': 'mishawaka-improv-jam', 'Sixer Jam': 'sixer-improv-jam',
+               "Improvised Score to 'Beetlejuice' (1988) Part 1": 'improvised-score-to-beetlejuice',
+               "Improvised Score to 'Beetlejuice' (1988) Part 2": 'improvised-score-to-beetlejuice'}
 
 def bip_catalog():
     """Every song on BIP, with its debut and last show (about 2 MB)."""
