@@ -1,13 +1,14 @@
 // Skins, on every page: the look of the site, chosen with the switch in the header.
 // "laser" is the site as app.css draws it; static/skins.css has the others: "retro", a 90s desktop media
-// player, "fansite", a 90s fan page, and "hifi", a 70s stereo receiver. One menu lists them all.
+// player, "fansite", a 90s fan page, "hifi", a 70s stereo receiver, and "terminal", a green-screen terminal.
+// One menu lists them all.
 // Loaded in <head>, so <html data-skin="..."> is set before the first paint. The choice is kept in a cookie
 // for all of biscomusic.com (jams., shows. and the picker are separate origins, which localStorage can't span)
 // and in localStorage (server.py and Pages previews). A "skinchange" event tells scripts to look again.
 (() => {
   const KEY = 'skin', root = document.documentElement;
-  const SKINS = [['laser', 'Laser'], ['retro', 'Media player'], ['fansite', 'Fan site'], ['hifi', 'Hi-fi receiver']];
-  const THEME = { retro: '#22252c', fansite: '#000022', hifi: '#1a110a' };   // the browser's toolbar colour; laser keeps the page's own
+  const SKINS = [['laser', 'Laser'], ['retro', 'Media player'], ['fansite', 'Fan site'], ['hifi', 'Hi-fi receiver'], ['terminal', 'Terminal']];
+  const THEME = { retro: '#22252c', fansite: '#000022', hifi: '#1a110a', terminal: '#000000' };   // the browser's toolbar colour; laser keeps the page's own
   const site = /(^|\.)biscomusic\.com$/.test(location.hostname);
 
   function chosen() {

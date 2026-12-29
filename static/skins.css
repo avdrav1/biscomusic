@@ -7,7 +7,9 @@
    buttons and lists as tables.
    "hifi" is a 70s stereo receiver: a brushed-aluminium faceplate between wood side panels, an amber-lit glass
    display with a red tuning needle, push buttons, a fader and a pair of VU meters.
-   Font: VT323 (retro's display, fansite's counter), self-hosted, SIL OFL (see fonts/). The rest is system fonts. */
+   "terminal" is a green-screen terminal: one font at one size, green on black, boxes drawn in lines, buttons
+   in brackets and the row on air in inverse video.
+   Font: VT323 (retro's display, fansite's counter, all of terminal), self-hosted, SIL OFL (see fonts/). The rest is system fonts. */
 
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format('woff2')}
 
@@ -29,7 +31,7 @@ html[data-skin]{
   .lasers,.oil-canvas,.wrap::before,.now::before,.moment::before{display:none}
 }
 /* No glow, square corners and hard edges, but for what a skin rounds or lights on purpose */
-html:is([data-skin="retro"],[data-skin="fansite"],[data-skin="hifi"]){
+html:is([data-skin="retro"],[data-skin="fansite"],[data-skin="hifi"],[data-skin="terminal"]){
   *,*::before,*::after{border-radius:0!important;text-shadow:none!important}
 }
 
@@ -563,3 +565,160 @@ html[data-skin="hifi"]{
   .station .name span{color:var(--accent)}
 }
 @keyframes vu{0%{transform:rotate(-30deg)}35%{transform:rotate(8deg)}60%{transform:rotate(-12deg)}100%{transform:rotate(24deg)}}
+
+/* ---- Terminal ---- */
+html[data-skin="terminal"]{
+  --hi:#c8ffd4; --inv:#33ff66;
+  --bg:#000; --card:#000; --card-solid:#000; --line:#1c7a32; --text:#33ff66; --dim:#22b84a;
+  --accent:var(--hi); --accent-deep:#22b84a; --accent2:#ffb000; --violet:#ffb000; --ice:#7dd3ff; --live:#ffb000;
+  --font:'VT323','Courier New',Courier,monospace;
+  --logo:var(--font);
+  background:#000;color-scheme:dark;scrollbar-color:var(--line) #000;
+
+  /* One font, one size, one weight: a terminal has no small print. Emphasis is brightness, capitals or inverse
+     video; only the name and the song are double size. */
+  body{background:#000;font:400 20px/1.25 var(--font)}
+  body *{font:400 20px/1.25 var(--font)!important;letter-spacing:0!important}
+  body :is(h1,.song,.station .name){font-size:40px!important;line-height:1.05!important}
+  body :is(h1,.song,.station .name) *{font-size:inherit!important;line-height:inherit!important}
+  body :is(.msong,.ksong,.sheet.fp h2.song,.fp .yr h3 .y,.best .rank){font-size:32px!important;line-height:1.05!important}
+  body :is(.face,.chip,.r-install .how h3 .you,.fp .yb .yn,.fp .yb .yl,.fp .band span,.fp .band small,.av b,.fmark b,.noms .aired){font-size:15px!important;line-height:1!important}
+  @media(max-width:480px){body :is(h1,.song,.station .name){font-size:32px!important}}
+  &.embed,&.embed body{background:none}
+  ::selection{color:#000;background:var(--inv)}
+
+  /* The screen */
+  .wrap{max-width:880px;padding:16px 16px 48px}
+  header{margin-bottom:16px;padding-bottom:10px;border-bottom:3px double var(--text)}
+  h1,h1 a,h1.oil,h1.oil a{color:var(--text)}
+  h1 span,h1.oil span{color:var(--hi)}
+  .dial{margin:4px 0 0;color:var(--hi)}
+  .tagline{margin:0;color:var(--dim)}
+  .live,.live.on{padding:0;border:0;box-shadow:none;color:var(--dim)}
+  .live.on{color:var(--live)}
+  .live i{background:currentColor}
+  .live.on i{background:var(--live);box-shadow:none;animation:term-blink 1s steps(1) infinite}
+  .skinpick{height:32px;padding-left:0;gap:8px;color:var(--dim);background:none;border:0}
+  .skinpick:hover{border-color:transparent}
+  .skinpick select{height:32px;padding:0 26px 0 8px;color:var(--text);background:#000;border:1px solid var(--text)}
+  .skinpick::after{right:9px}
+
+  /* Buttons are words in brackets; the one under the pointer, and one that's switched on, is in inverse video */
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)),a.nom,.fp a.bipl{text-transform:uppercase;color:var(--hi);background:none;border:0;box-shadow:none;padding:6px 2px;text-decoration:none}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,.iconbtn,.motion,.up))::before,a.nom::before,.fp a.bipl::before{content:"[" / ""}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,.iconbtn,.motion,.up))::after,a.nom::after,.fp a.bipl::after{content:"]" / ""}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):is(:hover,:active),a.nom:hover,.fp a.bipl:hover,
+  button:where([aria-pressed="true"]):where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,#motion)),button.fire.lit,
+  #tune,button[type=submit],[data-install]{color:#000;background:var(--inv);border-color:var(--inv);box-shadow:none}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)) .i,a.nom .i,.fp a.bipl .i,button.fire .fcount{color:currentColor}
+  .iconbtn,.hside .motion,.noms .up{padding:0;border:1px solid var(--text)}
+  .hside .motion{height:32px}
+  #tune,button[type=submit],[data-install]{padding:8px 10px}
+  /* Chips are radio buttons and checkboxes, drawn the way a form on a terminal draws them */
+  .chipbtn,.tags .chipbtn{min-height:36px;padding:4px 2px;text-transform:none;color:var(--text);background:none;border:0}
+  .chipbtn[role=radio]::before{content:"( )" / ""}
+  .chipbtn[role=radio][aria-checked="true"]::before{content:"(*)" / ""}
+  .chipbtn[role=checkbox]::before{content:"[ ]" / ""}
+  .chipbtn[role=checkbox][aria-checked="true"]::before{content:"[x]" / ""}
+  .chipbtn:is([role=radio],[role=checkbox])::after{content:none}
+  .chipbtn[aria-checked="true"]{color:var(--hi);background:none;border:0;box-shadow:none}
+  .chipbtn[aria-checked="true"] .i,.fp .chipbtn[aria-checked="true"] .n{color:var(--hi);opacity:1}
+  .chipbtn:hover,.chipbtn[aria-checked="true"]:hover{color:#000;background:var(--inv)}
+  .chipbtn:hover .i,.fp .chipbtn:hover .n{color:#000}
+  .sheet .chipbtn,.panel .chipbtn{min-height:44px}
+  .noms .up[aria-pressed="true"]{color:#000;background:var(--inv);border-color:var(--inv)}
+  li.mine .vbtn{color:var(--hi)}
+  .fp .rec .hear.alt,.fp .night button{background:none;border:0;box-shadow:none;color:var(--hi)}
+  .linkbtn,.tcard .more{color:var(--hi)}
+  input[type=range],.kctl input[type=range]{accent-color:var(--inv)}
+  a{color:var(--hi)}
+  .about a,.foot a,.snom a,h2.split a,.fbip,.noms .meta a,.best .s a{text-decoration:underline}
+
+  /* Now playing: a box drawn in double lines, a prompt, and a cursor after the song */
+  section.now,.station,.moment,.cform,.kclip,.nudge{background:#000;border:1px solid var(--text);box-shadow:none}
+  section.now{padding:14px 16px;border:3px double var(--text)}
+  .label{color:var(--dim)}
+  section.now>.label::before{content:"> " / ""}
+  .song{margin:6px 0 2px;text-transform:uppercase;color:var(--hi)}
+  section.now>.song::after{content:"\2588" / "";margin-left:.15em;animation:term-blink 1s steps(1) infinite}
+  .jam,.kclip .fhead .label{color:var(--accent2)}
+  li .jam{color:var(--dim)}
+  .count{color:var(--hi)}
+  .eq b{width:8px;box-shadow:none;background:var(--inv);animation-timing-function:steps(3)}
+  .showbar{height:18px}
+  .showbar i{background:#0c3d17;box-shadow:inset 0 -4px 0 rgba(255,176,0,var(--h,0))}
+  .showbar i.past{background:var(--dim)}
+  .showbar i.cur{background:linear-gradient(90deg,var(--hi) calc(var(--p,0) * 100%),#0c3d17 0)}
+  .about{border-top:1px dashed var(--line)}
+  .status{color:var(--live)}
+  button.fire .i,.fmark .i,.flame .i,.lrow .i.is-flame,.bdg>span:first-of-type .i,.trow .i.big,.tracks .hot{color:var(--accent2)}
+
+  /* Notes and pop-ups */
+  .pop,.best .quote,.nudge{background:#000;border:1px dashed var(--text)}
+  .moment{background:#000}
+  .kclip{background:#000;border:1px dashed var(--text)}
+  .offline{color:var(--live);background:#000;border:1px solid var(--live)}
+  .chip,.chip.hot{padding:2px 5px;background:none;border-color:currentColor}
+  .face{color:var(--c,var(--text));background:#000;box-shadow:0 0 0 1px var(--c,var(--text))}
+  .av b{color:#000;background:var(--accent2);box-shadow:none}
+  .toast,.tcard{color:var(--text);background:#000;border:1px solid var(--hi);box-shadow:6px 6px 0 #0c3d17}
+  .r-install .how h3 .you{color:#000;background:var(--inv)}
+
+  /* Fields */
+  .cform input,.cform textarea,.search,.fp select{color:var(--hi);background:#000;border:1px solid var(--text);caret-color:var(--inv)}
+  .cform input:focus,.cform textarea:focus,.search:focus-within,.fp select:focus{border-color:var(--hi);box-shadow:none;outline:1px solid var(--hi)}
+  .search input{background:none;border:0;color:var(--hi)}
+  .fp option{background:#000;color:var(--text)}
+
+  /* Section names between rules, and the lists as tables ruled in dashes */
+  h2{margin:28px 0 8px;text-transform:uppercase;color:var(--hi)}
+  h2:not(.split)::before,h2.split>span:first-child::before{content:"== " / ""}
+  h2:not(.split)::after,h2.split>span:first-child::after{content:" ==" / ""}
+  ol,.ubox{background:#000;border:1px solid var(--text)}
+  .ubox ol,.steps,.fp .tops{border:0}
+  li{padding:8px 12px;border-top:1px dashed var(--line)}
+  .ubox ol+.usub{border-top:1px dashed var(--line)}
+  .usub,#next li.grp{background:#000;color:var(--dim)}
+  li .s{color:var(--hi)}
+  .cl .s,.lrow .s{color:var(--text)}
+  .tracks li.past .s{color:var(--dim)}
+  /* The track on air: inverse video */
+  .tracks li.cur{--text:#000;--dim:#000;--accent:#000;--accent2:#000;--hi:#000;color:#000;background:var(--inv);box-shadow:none}
+  .tracks li.cur .hot{color:#000}
+  .vlist li.mine,.noms li.mine,.vlist li.top,.lrow:hover{background:#06260e}
+  /* Vote meters: a bar of blocks */
+  .vlist .meter i,.vlist li.lead .meter i{height:14px;box-shadow:none;background:repeating-linear-gradient(90deg,var(--inv) 0 8px,transparent 8px 10px)}
+  .vlist li.lead .meter i{background:repeating-linear-gradient(90deg,var(--hi) 0 8px,transparent 8px 10px)}
+  .steps li{background:#000;border:1px dashed var(--text)}
+
+  /* Dialogs: a window in double lines over a dimmed screen */
+  dialog.sheet,.pcard{color:var(--text);background:#000;border:3px double var(--text);box-shadow:none}
+  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:rgba(0,0,0,.85);backdrop-filter:none;-webkit-backdrop-filter:none}
+  &.embed dialog.panel::backdrop{background:none}
+  dialog.sheet::before{display:none}
+  .sheet-head{margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--text)}
+  .sheet-head h2,.pcard .sheet-head h2{margin:0;color:var(--hi)}
+  .sheet.fp h2.song{color:var(--hi)}
+  .sheet.fp h2.song::before,.sheet.fp h2.song::after{content:none}
+  .fp button.tile{color:var(--text);background:#000;border:1px solid var(--line)}
+  .fp button.tile:hover{background:#06260e;border-color:var(--text)}
+  .fp button.tile.playing{border-color:var(--hi)}
+  .fp .rec{background:#000;border:1px dashed var(--text)}
+  .fp .rec.on,.fp .tops .rec.on{border:1px solid var(--hi)}
+  .fp .yr h3{background:#000}
+  .fp .band span{border-left-color:var(--line)}
+
+  /* The links at the bottom of the screen */
+  .foot{justify-content:flex-start;gap:4px 24px;margin-top:28px;padding-top:12px;border-top:3px double var(--text)}
+  .foot+.foot{margin-top:4px;padding-top:0;border-top:0}
+  .foot a[aria-current]{color:#000;background:var(--inv);text-decoration:none;padding:0 4px}
+  .fine{text-align:left;color:var(--dim)}
+
+  /* The station picker (home.html) */
+  a.station{padding:14px 16px}
+  a.station:hover{border-color:var(--hi);background:#06260e}
+  .station .name{color:var(--text)}
+  .station .name span{color:var(--hi)}
+  .station .go{color:var(--hi);text-decoration:underline}
+}
+@keyframes term-blink{50%{opacity:0}}
