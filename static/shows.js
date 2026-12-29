@@ -623,7 +623,7 @@ function drawHeat(t, at) {
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d');
   g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const css = getComputedStyle(document.documentElement), color = v => css.getPropertyValue(v).trim();
+  const css = getComputedStyle(cv), color = v => css.getPropertyValue(v).trim();   // the canvas's own, so a skin can colour the display apart from the page
   const n = Math.max(24, Math.floor(W / 3)), bw = W / n, px = Math.min(W, W * at / t.duration), BASE = 4;
   const heat = heatPerBar(t, n), max = Math.max(...heat);
   for (let j = 0; j < n; j++) {

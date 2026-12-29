@@ -1,23 +1,36 @@
-/* Skins: the header's switch (static/skin.js) and the skins it steps through, on top of app.css and shows.css.
+/* Skins: the header's menu (static/skin.js) and the skins it lists, on top of app.css and shows.css.
    Each is under html[data-skin="<name>"], so the laser skin (no data-skin) is untouched; rules repeat
    app.css's selectors and win by that prefix.
    "retro" is a 90s desktop media player: a gunmetal window with beveled buttons, a green dot-matrix display
    for what's playing, and playlists as docked panes.
    "fansite" is a 90s fan page: a starfield tile behind a bordered page, monospace type, blue links, grey form
    buttons and lists as tables.
+   "hifi" is a 70s stereo receiver: a brushed-aluminium faceplate between wood side panels, an amber-lit glass
+   display with a red tuning needle, push buttons, a fader and a pair of VU meters.
    Font: VT323 (retro's display, fansite's counter), self-hosted, SIL OFL (see fonts/). The rest is system fonts. */
 
 @font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format('woff2')}
 
-/* The switch, in every skin: a small button naming the skin that's on */
-.hside .skin{height:32px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.skin::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+/* The menu, in every skin: the word "Skin" and a drop-down showing the one that's on */
+.skinpick{position:relative;display:inline-flex;align-items:center;gap:8px;height:32px;padding-left:12px;border:1px solid var(--line);border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:rgba(93,255,58,.06);white-space:nowrap}
+.skinpick::after{content:"";position:absolute;right:11px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:currentColor;pointer-events:none}
+.skinpick select{appearance:none;-webkit-appearance:none;height:30px;margin:0;padding:0 28px 0 0;border:0;border-radius:inherit;background:none;
+  color:var(--text);font:500 13px var(--font);letter-spacing:.02em;text-transform:none;cursor:pointer}
+.skinpick select:focus{outline:none}
+.skinpick:hover{border-color:rgba(93,255,58,.5)}
+.skinpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.skinpick option{background:var(--card-solid);color:var(--text)}
 
-/* Every skin but laser: no glass, no glow, square corners and hard edges; the lasers and the oil are off */
+/* Every skin but laser: no glass and no blur; the lasers and the oil are off */
 html[data-skin]{
-  *,*::before,*::after{border-radius:0!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .i{filter:none!important}
   .lasers,.oil-canvas,.wrap::before,.now::before,.moment::before{display:none}
+}
+/* No glow, square corners and hard edges, but for what a skin rounds or lights on purpose */
+html:is([data-skin="retro"],[data-skin="fansite"],[data-skin="hifi"]){
+  *,*::before,*::after{border-radius:0!important;text-shadow:none!important}
 }
 
 html[data-skin="retro"]{
@@ -68,8 +81,10 @@ html[data-skin="retro"]{
   button.stop{color:var(--dim)}
   #tune,button[type=submit],[data-install]{color:var(--accent);font-size:12px;padding:10px 18px}
   .iconbtn,.hside .motion{padding:0}
-  .hside .motion,.hside .skin{height:32px}
-  .skin::before{opacity:1;background:var(--accent);box-shadow:0 0 0 1px #000}
+  .hside .motion{height:32px}
+  .skinpick{padding-left:9px;font-size:10px;color:var(--dim);background:var(--lcd);border:1px solid #000;box-shadow:var(--sunken)}
+  .skinpick:hover{border-color:#000}
+  .skinpick select{color:var(--accent);font:400 12px var(--font)}
   .chipbtn,.tags .chipbtn{min-height:36px;padding:6px 12px;font-weight:400;letter-spacing:.02em;text-transform:none}
   .sheet .chipbtn,.panel .chipbtn{min-height:44px}
   .tags .chipbtn:hover{border-color:#000}
@@ -82,7 +97,7 @@ html[data-skin="retro"]{
      the controls under them are on the chrome. */
   section.now,.station,.moment,.cform{background:var(--chrome);border:1px solid #000;box-shadow:var(--raised)}
   section.now{padding:8px}
-  section.now>:is(.label,.song,.song+div,.show,.showbar,.timeline,.times){margin:0;padding:0 12px;
+  section.now>:where(.label,.song,.song+div,.show,.showbar,.timeline,.times){margin:0;padding:0 12px;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px) var(--lcd);
     border:solid #000;border-width:0 1px;border-right-color:#5b6170}
   section.now>.label{padding-top:12px;border-top-width:1px;color:var(--lcd-dim)}
@@ -248,9 +263,10 @@ html[data-skin="fansite"]{
   .fp .chipbtn[aria-checked="true"] .sw{box-shadow:0 0 0 1px #000}
   #tune,button[type=submit],[data-install]{font-weight:700;font-size:15px;padding:9px 18px}
   .iconbtn,.hside .motion{padding:0}
-  .hside .motion,.hside .skin{height:32px;color:#000}
-  .hside .skin{font-size:13px;font-weight:400;letter-spacing:0;text-transform:none}
-  .skin::before{display:none}
+  .hside .motion{height:32px;color:#000}
+  .skinpick{padding-left:0;gap:6px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#000;background:none;border:0}
+  .skinpick::after{right:9px}
+  .skinpick select{padding:0 26px 0 8px;font:400 13px var(--font);color:#000;background:#fff;border:2px inset var(--grey)}
   .chipbtn,.tags .chipbtn{min-height:36px;padding:5px 10px;font-size:13px;background:var(--grey);border-color:#e8e8e8}
   .sheet .chipbtn,.panel .chipbtn{min-height:44px}
   .tags .chipbtn:hover,.chipbtn:hover{border-color:#e8e8e8}
@@ -377,3 +393,173 @@ html[data-skin="fansite"]{
 }
 /* The tagline crosses the masthead and comes round again; it stops with the other animations */
 @keyframes fan-marquee{to{transform:translateX(-100%)}}
+
+/* ---- Hi-fi receiver ---- */
+html[data-skin="hifi"]{
+  --alu:#cfccc4; --alu-hi:#f4f2ec; --alu-lo:#8d897f; --ink:#1d1b18; --glass:#0d0a06; --amber:#ffb347; --amber-dim:#b9803a;
+  --brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.03) 1px 2px,transparent 2px 4px),linear-gradient(#dedbd3,#bdb9b0);
+  --wood:repeating-linear-gradient(90deg,#4a2a12 0 2px,#63391b 2px 5px,#54301a 5px 7px,#6d4020 7px 11px);
+  --key:linear-gradient(#f6f4ee,#cbc7be);
+  --engraved:0 1px 0 var(--alu-hi);
+  --bg:#140d08; --card:var(--alu); --card-solid:#d6d3cb; --line:var(--alu-lo); --text:var(--ink); --dim:#514d45;
+  --accent:#9a3412; --accent-deep:#6b2209; --accent2:#7a4a00; --violet:#5b3519; --ice:#1f5d7a; --live:#c81e1e;
+  --playhead:#ff3b1f;
+  --font:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif;
+  --logo:var(--font);
+  background:var(--bg);color-scheme:light;
+
+  /* Behind glass (the display, the lists, the fields): amber on black. The colours are set here, on the glass,
+     so everything inside follows, the waveform included (it reads its canvas's colours). */
+  section.now>:where(.label,.song,.song+div,.show,.showbar,.timeline,.times),ol:not(.steps,.tops),.ubox,.pop,.toast,.tcard,
+  .cform input,.cform textarea,.search,.fp select,.fp button.tile,.fp .rec,.skinpick{
+    --text:#f6e7c6; --dim:#c2a878; --accent:var(--amber); --accent-deep:#a8601a; --accent2:#ff7a3c; --line:#3b2c17; --live:#ff5a3c;
+    color:var(--text)}
+
+  /* The room, and the receiver: wood side panels around a brushed faceplate */
+  body{font:14px/1.45 var(--font);background:radial-gradient(ellipse at 50% 0,#2e1d11,#0e0905 70%) fixed}
+  &.embed,&.embed body{background:none}
+  .wrap{max-width:800px;margin:28px auto 56px;padding:16px 48px 24px;border:1px solid #000;
+    background:var(--wood) left/30px 100% no-repeat,var(--wood) right/30px 100% no-repeat,var(--brushed);
+    box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+  @media(max-width:800px){.wrap{margin:0 auto;padding:12px 22px 22px;background:var(--wood) left/10px 100% no-repeat,var(--wood) right/10px 100% no-repeat,var(--brushed)}}
+
+  /* The badge: the name and the model, silk-screened on the faceplate; the on-air lamp */
+  header{align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--alu-lo);box-shadow:var(--engraved)}
+  h1{font:800 30px/1 var(--font);letter-spacing:.22em}
+  h1,h1 a,h1.oil,h1.oil a{color:var(--ink)}
+  h1 span,h1.oil span{color:var(--accent)}
+  .dial{margin:8px 0 0;font:700 11px/1 var(--font);letter-spacing:.34em;color:var(--dim)}
+  .tagline{margin:6px 0 0;font-size:11px;font-style:italic;letter-spacing:.04em}
+  .live,.live.on{padding:0 4px;font-size:9px;letter-spacing:.22em;color:var(--dim);border:0;box-shadow:none}
+  .live.on{color:var(--ink)}
+  .live i{width:9px;height:9px;border-radius:50%!important;background:#5a1a1a;box-shadow:inset 0 1px 1px rgba(0,0,0,.5),var(--engraved)}
+  .live.on i{background:#ff2a1a;box-shadow:0 0 8px #ff2a1a,var(--engraved)}
+  .skinpick{padding-left:10px;font-size:9px;letter-spacing:.22em;background:var(--glass);border:2px solid #000;box-shadow:var(--engraved)}
+  .skinpick:hover{border-color:#000}
+  .skinpick select{color:var(--amber);font:600 12px var(--font)}
+  .skinpick option{background:#fff;color:#000}
+  @media(max-width:480px){h1{font-size:22px;letter-spacing:.16em}}
+
+  /* Push buttons: aluminium keys; one that's down shows an amber lamp along its edge */
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)),a.nom,.fp a.bipl{font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+    background:var(--key);border:1px solid #6e6a62;border-radius:2px!important;padding:9px 14px;text-decoration:none;
+    box-shadow:inset 0 1px 0 #fff,0 2px 0 #7a766e,0 3px 4px rgba(0,0,0,.25)}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):hover,a.nom:hover,.fp a.bipl:hover{background:linear-gradient(#fff,#d8d4cb);border-color:#6e6a62;
+    box-shadow:inset 0 1px 0 #fff,0 2px 0 #7a766e,0 3px 4px rgba(0,0,0,.25)}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)):active,
+  button:where([aria-checked="true"],[aria-pressed="true"]):where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile,#motion)),
+  .chipbtn[aria-checked="true"],.noms .up[aria-pressed="true"],button.fire.lit{
+    color:var(--ink);background:linear-gradient(#bbb7ae,#d0ccc4);border-color:#6e6a62;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),inset 0 -3px 0 #ff9d1e}
+  button:where(:not(.fmark,.av,.linkbtn,.sh,.yb,.tile)) .i,a.nom .i,.fp a.bipl .i{color:currentColor}
+  .fp .chipbtn .n,.fp .chipbtn[aria-checked="true"] .n{color:#514d45;opacity:1}
+  .fp .chipbtn[aria-checked="true"] .sw{box-shadow:0 0 0 1px #000}
+  button.fire .i,.fmark .i,.flame .i{color:#d35400}
+  button.fire .fcount{color:#7a2a00}
+  #tune,button[type=submit],[data-install]{font-size:12px;padding:12px 22px}
+  .iconbtn,.hside .motion{padding:0}
+  .hside .motion{height:32px}
+  .chipbtn,.tags .chipbtn{min-height:36px;padding:6px 12px;font-weight:600;letter-spacing:.06em;background:var(--key);border-color:#6e6a62}
+  .sheet .chipbtn,.panel .chipbtn{min-height:44px}
+  .chipbtn:hover,.tags .chipbtn:hover{border-color:#6e6a62}
+  li.mine .vbtn{border-color:#6e6a62;color:var(--ink)}
+  .fp .rec .hear.alt,.fp .night button{color:var(--ink);background:var(--key);border:1px solid #6e6a62;box-shadow:inset 0 1px 0 #fff,0 2px 0 #7a766e}
+  /* Faders: a slot in the faceplate and an aluminium cap */
+  input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:none}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px!important;background:#1a1712;box-shadow:inset 0 1px 2px #000,var(--engraved)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:3px!important;background:#1a1712;box-shadow:inset 0 1px 2px #000,var(--engraved)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-10px;border:1px solid #4a473f;border-radius:2px!important;
+    background:linear-gradient(90deg,#8d897f,#f4f2ec 45%,#8d897f);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+  input[type=range]::-moz-range-thumb{width:14px;height:26px;border:1px solid #4a473f;border-radius:2px!important;
+    background:linear-gradient(90deg,#8d897f,#f4f2ec 45%,#8d897f);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+
+  /* The display: what's playing, lit amber behind one pane of glass; the timeline is the tuning dial */
+  section.now{padding:0;background:none;border:0;box-shadow:none}
+  section.now>:where(.label,.song,.song+div,.show,.showbar,.timeline,.times){margin:0;padding:0 18px;background:var(--glass);border:solid #000;border-width:0 2px}
+  section.now>.label{padding-top:14px;border-top-width:2px;font-size:9px;letter-spacing:.3em}
+  section.now>.song{padding-top:8px;font:700 30px/1.1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);text-shadow:0 0 14px rgba(255,150,40,.55)!important}
+  section.now>.song+div{padding-top:4px}
+  section.now>.show{padding-top:2px;padding-bottom:4px}
+  section.now>.timeline{padding:16px 0 6px}   /* the waveform runs edge to edge, so its markers stay lined up */
+  section.now>.showbar{padding-top:14px;padding-bottom:8px}
+  section.now>.times{padding-top:12px;padding-bottom:12px;border-bottom-width:2px;box-shadow:var(--engraved);font-size:12px;letter-spacing:.08em;color:var(--amber);
+    background:repeating-linear-gradient(90deg,var(--amber-dim) 0 1px,transparent 1px 2.5%) 18px 0/calc(100% - 36px) 6px no-repeat var(--glass)}
+  .jam{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  li .jam{font-size:inherit;letter-spacing:0;text-transform:none}
+  .showbar i{background:#3a2a12;box-shadow:inset 0 -3px 0 rgba(255,90,40,var(--h,0))}
+  .showbar i.past{background:var(--amber-dim)}
+  .showbar i.cur{background:linear-gradient(90deg,var(--amber) calc(var(--p,0) * 100%),#3a2a12 0)}
+  .controls{margin-top:16px}
+  .vol{font-size:9px;letter-spacing:.3em}
+  .about{border-top:1px solid var(--alu-lo);box-shadow:inset 0 1px 0 var(--alu-hi)}
+  @media(max-width:480px){section.now>.song{font-size:24px}}
+
+  /* VU meters: a pair of needles that rest at the left and swing while the radio plays */
+  .eq{opacity:1;height:auto;gap:8px;align-items:center}
+  .eq b{position:relative;width:60px;height:36px;overflow:hidden;animation:none;background:linear-gradient(#f8eecd,#ecd9a2);
+    box-shadow:inset 0 0 0 1px #3a352c,inset 0 2px 6px rgba(0,0,0,.25),var(--engraved)}
+  .eq b:nth-child(n+3){display:none}
+  .eq b::before{content:"";position:absolute;left:7px;right:7px;top:9px;height:44px;border:1px solid #3a352c;border-right-color:#c81e1e;border-radius:50%!important}
+  .eq b::after{content:"";position:absolute;left:50%;bottom:-5px;width:2px;height:32px;margin-left:-1px;background:#1d1b18;transform-origin:50% 100%;transform:rotate(-42deg)}
+  .eq.on b::after{animation:vu 1.3s ease-in-out infinite alternate}
+  .eq.on b:nth-child(2)::after{animation-duration:1.05s;animation-delay:-.4s}
+
+  /* Panels on the faceplate */
+  .station,.moment,.cform,.kclip,.nudge{background:rgba(255,255,255,.28);border:1px solid var(--alu-lo);box-shadow:inset 0 1px 0 var(--alu-hi)}
+  .kclip .fhead .label{color:var(--accent)}
+  .pop{background:var(--glass);border:2px solid #000}
+  .offline{color:var(--ink);background:rgba(200,30,30,.12);border:1px solid var(--live)}
+  .r-nominate .offline{color:var(--ink)}
+  .chip,.chip.hot{background:none;border-color:currentColor}
+  .face{border-radius:50%!important;box-shadow:0 0 0 1px #000}
+  .av b{color:#fff;background:#c81e1e;box-shadow:none}
+  .toast,.tcard{background:#15100a;border:1px solid #000;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .r-install .how h3 .you{color:#fff;background:var(--accent)}
+
+  /* Fields, under glass */
+  .cform input,.cform textarea,.search,.fp select{background:var(--glass);border:2px solid #000;box-shadow:var(--engraved)}
+  .cform input:focus,.cform textarea:focus,.search:focus-within,.fp select:focus{border-color:var(--amber);box-shadow:var(--engraved)}
+  .search input{background:none;border:0;color:var(--text)}
+  .fp option{background:#fff;color:#000}
+
+  /* Section names engraved over a line; the lists are glass, like the display */
+  h2{margin:24px 0 8px;padding-bottom:6px;font:700 10px var(--font);letter-spacing:.3em;color:var(--dim);border-bottom:1px solid var(--alu-lo);box-shadow:var(--engraved)}
+  h2.split a,.vclose{font-size:11px;letter-spacing:.08em}
+  ol:not(.steps,.tops),.ubox{background:var(--glass);border:2px solid #000;box-shadow:var(--engraved)}
+  .ubox ol:not(.steps,.tops){border:0;box-shadow:none}
+  .steps,.fp .tops{background:none;border:0}
+  .usub,#next li.grp{background:#15100a}
+  li .t,li .d{color:var(--amber-dim)}
+  .tracks li.cur{background:#2a1c08;box-shadow:inset 3px 0 0 var(--amber)}
+  .vlist li.mine,.noms li.mine,.lrow:hover{background:#1f1608}
+  .vlist li.top{background:#241505}
+  .vlist .meter i,.vlist li.lead .meter i{box-shadow:0 0 6px rgba(255,160,40,.5);background:linear-gradient(90deg,#a8601a,var(--amber))}
+  .vlist li.lead .meter i{background:linear-gradient(90deg,#b3261a,#ff7a3c)}
+  .steps li{background:rgba(255,255,255,.35);border:1px solid var(--alu-lo)}
+  .steps .i{color:var(--accent)}
+
+  /* Dialogs: a second faceplate */
+  dialog.sheet,.pcard{color:var(--ink);background:var(--brushed);border:1px solid #000;box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+  dialog.sheet::backdrop,dialog.panel::backdrop,dialog.away::backdrop{background:rgba(8,5,2,.78);backdrop-filter:none;-webkit-backdrop-filter:none}
+  &.embed dialog.panel::backdrop{background:none}
+  .sheet-head{margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--alu-lo);box-shadow:var(--engraved)}
+  .sheet-head h2,.pcard .sheet-head h2{margin:0;padding:0;border:0;box-shadow:none;font-size:11px;color:var(--ink)}
+  .sheet.fp h2.song{padding:0;border:0;box-shadow:none;font:700 26px/1.15 var(--font);letter-spacing:.02em;color:var(--ink)}
+  .fp button.tile{background:var(--glass);border:2px solid #000}
+  .fp button.tile:hover{background:#1f1608;border-color:#000}
+  .fp button.tile.playing,.fp .rec.on,.fp .tops .rec.on{border-color:var(--amber)}
+  .fp .rec{background:var(--glass);border:2px solid #000}
+  .fp .band span{border-left-color:var(--alu-lo)}
+
+  /* The links, silk-screened along the bottom edge */
+  .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--alu-lo);box-shadow:inset 0 1px 0 var(--alu-hi);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .foot+.foot{margin-top:8px;padding-top:0;border-top:0;box-shadow:none}
+  .foot a{color:var(--ink)}
+  .foot a[aria-current]{color:var(--accent)}
+
+  /* The station picker (home.html) */
+  a.station{padding:18px}
+  a.station:hover{border-color:var(--alu-lo);background:rgba(255,255,255,.5)}
+  .station .name{font:800 26px/1.1 var(--font);letter-spacing:.16em}
+  .station .name span{color:var(--accent)}
+}
+@keyframes vu{0%{transform:rotate(-30deg)}35%{transform:rotate(8deg)}60%{transform:rotate(-12deg)}100%{transform:rotate(24deg)}}
